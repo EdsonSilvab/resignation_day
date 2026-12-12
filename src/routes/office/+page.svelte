@@ -1,257 +1,601 @@
 <script lang="ts">
-    import "../../app.css"
-    import "./style.css"
-    import {iniciarSomDialogo, pausarSomDialogo} from "../../lib/modules/musica.svelte"
-    import { intervalo } from "#lib/modules/intervalo.svelte.ts"
-    import LifeBar from "../../lib/components/LifeBar.svelte"
-    import ImgDicas from "../../lib/assets/Dicas01.png"
-    import ButtonE from "../../lib/components/ButtonE.svelte"
-    import * as Input from "../../lib/modules/inputs.svelte"
-    import {Player, Funcionario} from "../../lib/modules/personagens.svelte"
-    import {colisaoObjetos, colisaoCenario, colisaoObj, colisaoPersonagem} from "../../lib/modules/colisoes.svelte"
-    import {interacoes, estado} from "../../lib/modules/interacoes.svelte"
-    import {onMount} from "svelte"
+  import "../../app.css";
+  import "./style.css";
+  import { goto } from "$app/navigation";
 
-    //sprites
-    let playerDiv: HTMLDivElement;
-    let funcionarioDiv: HTMLDivElement;
-    let cenario: HTMLDivElement
+  import NolanSpriteImg from "../../lib/assets/personagens/nolanSprite.png";
+  import OliverSpriteImg from "../../lib/assets/personagens/oliverSprite.png";
+  import Office1 from "../../lib/assets/music/office1.mp3"; // ajuste o nome/extensão se necessário
+  import DialogBattle from "../../lib/assets/music/DialogBattle.mp3"; // ajuste o nome/extensão se necessário
 
-    //personagens - classes/atributos
-    let player : Player = new Player
-    let funcionario : Funcionario = new Funcionario
+  import {
+    ativarMusica,
+    pararMusica,
+    iniciarSomDialogo,
+    pausarSomDialogo,
+  } from "../../lib/modules/musica.svelte";
 
-    //interação
-    let interagir : boolean = false
-    let buttonEventE : boolean  = $state(false)
-    let bebedouro : HTMLDivElement
-    let cafeteira : HTMLDivElement
-    let papelDicas : HTMLDivElement
-    let ativarDialogo : boolean = $state(false)
+  import { intervalo } from "#lib/modules/intervalo.svelte.ts";
 
+  import LifeBar from "../../lib/components/LifeBar.svelte";
+  import ImgDicas from "../../lib/assets/Dicas01.png";
+  import ButtonE from "../../lib/components/ButtonE.svelte";
 
-    //animação
-    let animationFrame : number
+  import * as Input from "../../lib/modules/inputs.svelte";
 
-    //dialogo
-   
-    
-    let dialogoIniciado: boolean = false
-    let dialogos = [
-  { personagem: "OLIVER", texto: "EI, NOLAN! TEM UM MINUTO?" },
-  { personagem: "NOLAN", texto: "DEPENDE. SE FOR MAIS TRABALHO, JÁ TENHO O SUFICIENTE POR HOJE." },
-  { personagem: "OLIVER", texto: "HAHAHA! VOCÊ ANDA RABUGENTO ULTIMAMENTE." },
-  { personagem: "NOLAN", texto: "ENGRAÇADO. MAS, NA VERDADE, PRECISO TE CONTAR UMA COISA." },
-  { personagem: "OLIVER", texto: "LÁ VEM... O QUE FOI?" },
-  { personagem: "NOLAN", texto: "ESTOU PENSANDO EM PEDIR DEMISSÃO." },
-  { personagem: "OLIVER", texto: "COMO ASSIM? TÁ FALANDO SÉRIO?" },
-  { personagem: "NOLAN", texto: "ESTOU. PRECISO PASSAR MAIS TEMPO COM MINHA FAMÍLIA." },
-  { personagem: "OLIVER", texto: "MAS, CARA, AQUI É UM BOM LUGAR! VOCÊ TEM UM BOM EMPREGO." },
-  { personagem: "NOLAN", texto: "EU SEI, MAS MINHA ESPOSA E MINHA FILHA PRECISAM DE MIM." },
-  { personagem: "OLIVER", texto: "VOCÊ ACHA QUE SAIR DAQUI VAI RESOLVER TUDO?" },
-  { personagem: "NOLAN", texto: "TALVEZ NÃO. MAS PELO MENOS VOU TER TEMPO PRA TENTAR." },
-  { personagem: "OLIVER", texto: "VOCÊ ANDA PENSANDO DEMAIS NESSAS COISAS, HEIN?" },
-  { personagem: "NOLAN", texto: "É QUE EU NÃO QUERO PERDER OS MOMENTOS IMPORTANTES DA VIDA DA MINHA FILHA." },
-  { personagem: "OLIVER", texto: "..." },
-  { personagem: "OLIVER", texto: "SABE, CARA... EU NÃO QUERIA QUE VOCÊ FOSSE EMBORA." },
-  { personagem: "NOLAN", texto: "EU TAMBÉM NÃO QUERIA DEIXAR TUDO ASSIM. MAS PRECISO FAZER ISSO." },
-  { personagem: "OLIVER", texto: "ENTÃO ESCUTA UMA COISA, NOLAN." },
-  { personagem: "NOLAN", texto: "O QUÊ?" },
-  { personagem: "OLIVER", texto: "VOCÊ SÓ VAI SAIR DAQUI POR CIMA DE MIM!" },
-  { personagem: "NOLAN", texto: "HAHAHA! VOCÊ NÃO EXISTE, CARA." },
-];
-    let personagem : string = $state("")
-    let continuarDialogo: boolean = false;
-    let textoVisivel: string = $state("");
-    let enter: string = $state("");
+  import {
+    Funcionario,
+    Player,
+    oliver,
+  } from "../../lib/modules/personagens.svelte";
 
-    function moverPlayer() : void {
-        let colisaoPersonagens : string = colisaoPersonagem(playerDiv, funcionarioDiv)
+  import {
+    colisaoObjetos,
+    colisaoCenario,
+    colisaoObj,
+    colisaoPersonagem,
+  } from "../../lib/modules/colisoes.svelte";
 
-          if (colisaoPersonagens !== "" && !dialogoIniciado) {
-          if (Input.buttonE) {
-            dialogoIniciado = true;
-            ativarDialogo = true;
+  import { interacoes, estado } from "../../lib/modules/interacoes.svelte";
 
-            console.log("COLISÃO DETECTADA!");
+  import { onMount } from "svelte";
+  import SkipDialog from "#lib/components/SkipDialog.svelte";
 
-            iniciarDialogos();
-        }}
+  const SPRITE_W = 72;
+  const SPRITE_H = 96;
+  const PAREDE_ALTURA = 64;
+  const MARGEM_LATERAL = 18;
 
-        
+  let playerDiv: HTMLDivElement;
+  let funcionarioDiv: HTMLDivElement;
 
-        let bloquearDireita: boolean = false;
-        let bloquearEsquerda: boolean = false;
-        let bloquearCima: boolean = false;
-        let bloquearBaixo: boolean = false;
+  let playerHitbox: HTMLDivElement;
+  let funcionarioHitbox: HTMLDivElement;
+  let cenario: HTMLDivElement;
 
-        if (ativarDialogo == true || estado.dicas == true) {
-                {bloquearDireita = true, bloquearEsquerda = true, bloquearCima = true, bloquearBaixo = true}
-        }
+  let alvoInteracao: "bebedouro" | "cafeteira" | null = null;
+  let bebedouro: HTMLDivElement;
+  let cafeteira: HTMLDivElement;
+  let papelDicas: HTMLDivElement;
 
-        buttonEventE =
-        (colisaoPersonagens !== "" && !dialogoIniciado) ||
-        (interacoes.bebedouro && estado.curaLiberada) ||
-        (interacoes.cafeteira && estado.curaLiberada) ||
-        (interacoes.papel_dicas && !estado.dicas)
+  let player: Player = new Player();
+  let funcionario: Funcionario = oliver;
 
-        for (let i: number = 0; i < colisaoObj.length; i++) {
-            let colidiu: string = colisaoObjetos(colisaoObj[i], playerDiv);
-            let colidiuCenario : string[] = colisaoCenario(cenario, playerDiv)
-            
+  // 0 = baixo, 1 = esquerda, 2 = direita, 3 = cima
+  type DirecaoSprite = 0 | 1 | 2 | 3;
+  let playerDir: DirecaoSprite = $state(0);
+  let playerFrame: number = $state(0);
+  let ultimoPassoPlayer = 0;
 
-            //interações da cena
-            if (i == 6) {
-                if (interacoes.bebedouro = colidiu != "" && estado.curaLiberada) {bebedouro.style.filter = "brightness(1.2)"}
-                else if(interacoes.bebedouro = colidiu != "" && !estado.curaLiberada) {bebedouro.style.filter = "brightness(0.6)"}
-                else {bebedouro.style.filter = "brightness(1)"}
-            }
-            if (i == 13) {
-                if (interacoes.cafeteira = colidiu != "" && estado.curaLiberada && !interagir) {cafeteira.style.filter = "brightness(1.2)"}
-                else if(interacoes.cafeteira = colidiu != "" && !estado.curaLiberada) {cafeteira.style.filter = "brightness(0.6)"}
-                else {cafeteira.style.filter = "brightness(1)"}
-            }
+  let funcDir: DirecaoSprite = $state(0);
+  let funcFrame: number = $state(0);
+  let ultimoPassoFunc = 0;
 
-            if (i == 17) {
-                if (interacoes.papel_dicas = colidiu != "" && !estado.dicas && !interagir) {papelDicas.style.filter = "brightness(1.2)"}
-                else if(interacoes.papel_dicas = colidiu != "" && !estado.dicas) {papelDicas.style.filter = "brightness(0.6)"}
-                else {papelDicas.style.filter = "brightness(1)"}
-            }
+  // interacoes
+  let interagir = false;
+  let buttonEventE = $state(false);
+  let ativarDialogo = $state(false);
 
-            
+  // animacoes
+  let animationFramePlayer: number;
+  let animationFrameFuncionario: number;
 
-            if (colidiu == "Colidiu direita" || colidiuCenario.includes("Colidiu direita")) bloquearDireita = true;
-            if (colidiu == "Colidiu esquerda" || colidiuCenario.includes("Colidiu esquerda")) bloquearEsquerda = true;
-            if (colidiu == "Colidiu cima" || colidiuCenario.includes("Colidiu cima")) bloquearCima = true;
-            if (colidiu == "Colidiu baixo" || colidiuCenario.includes("Colidiu baixo")) bloquearBaixo = true;
+  // dialogo
+  let dialogoIniciado = false;
 
-            if (colisaoPersonagens == "Colidiu direita") bloquearDireita = true
-            if (colisaoPersonagens == "Colidiu esquerda") bloquearEsquerda = true
-            if (colisaoPersonagens == "Colidiu cima") bloquearCima = true
-            if (colisaoPersonagens == "Colidiu baixo") bloquearBaixo = true
+  let dialogos = [
+    { personagem: "OLIVER", texto: "EI, NOLAN! TEM UM MINUTO?" },
+    {
+      personagem: "NOLAN",
+      texto: "DEPENDE. SE FOR MAIS TRABALHO, JÁ TENHO O SUFICIENTE POR HOJE.",
+    },
+    { personagem: "OLIVER", texto: "HAHAHA! VOCÊ ANDA RABUGENTO ULTIMAMENTE." },
+    {
+      personagem: "NOLAN",
+      texto: "ENGRAÇADO. MAS, NA VERDADE, PRECISO TE CONTAR UMA COISA.",
+    },
+    { personagem: "OLIVER", texto: "LÁ VEM... O QUE FOI?" },
+    { personagem: "NOLAN", texto: "ESTOU PENSANDO EM PEDIR DEMISSÃO." },
+    { personagem: "OLIVER", texto: "COMO ASSIM? TÁ FALANDO SÉRIO?" },
+    {
+      personagem: "NOLAN",
+      texto: "ESTOU. PRECISO PASSAR MAIS TEMPO COM MINHA FAMÍLIA.",
+    },
+    {
+      personagem: "OLIVER",
+      texto: "MAS, CARA, AQUI É UM BOM LUGAR! VOCÊ TEM UM BOM EMPREGO.",
+    },
+    {
+      personagem: "NOLAN",
+      texto: "EU SEI, MAS MINHA ESPOSA E MINHA FILHA PRECISAM DE MIM.",
+    },
+    {
+      personagem: "OLIVER",
+      texto: "VOCÊ ACHA QUE SAIR DAQUI VAI RESOLVER TUDO?",
+    },
+    {
+      personagem: "NOLAN",
+      texto: "TALVEZ NÃO. MAS PELO MENOS VOU TER TEMPO PRA TENTAR.",
+    },
+    {
+      personagem: "OLIVER",
+      texto: "VOCÊ ANDA PENSANDO DEMAIS NESSAS COISAS, HEIN?",
+    },
+    {
+      personagem: "NOLAN",
+      texto:
+        "É QUE EU NÃO QUERO PERDER OS MOMENTOS IMPORTANTES DA VIDA DA MINHA FILHA.",
+    },
+    { personagem: "OLIVER", texto: "..." },
+    {
+      personagem: "OLIVER",
+      texto: "SABE, CARA... EU NÃO QUERIA QUE VOCÊ FOSSE EMBORA.",
+    },
+    {
+      personagem: "NOLAN",
+      texto: "EU TAMBÉM NÃO QUERIA DEIXAR TUDO ASSIM. MAS PRECISO FAZER ISSO.",
+    },
+    { personagem: "OLIVER", texto: "ENTÃO ESCUTA UMA COISA, NOLAN." },
+    { personagem: "NOLAN", texto: "O QUÊ?" },
+    {
+      personagem: "OLIVER",
+      texto: "VOCÊ SÓ VAI SAIR DAQUI POR CIMA DE MIM!",
+    },
+    { personagem: "NOLAN", texto: "HAHAHA! VOCÊ NÃO EXISTE, CARA." },
+  ];
 
-            
-        }
+  let personagem = $state("");
+  let continuarDialogo = false;
+  let textoVisivel = $state("");
+  let enter = $state("");
 
-            
+  function atualizarFramePlayer(andou: boolean, agora: number) {
+    if (!andou) {
+      if (playerFrame !== 0) playerFrame = 0;
+      return;
+    }
+    if (agora - ultimoPassoPlayer >= 180) {
+      playerFrame = (playerFrame + 1) % 4;
+      ultimoPassoPlayer = agora;
+    }
+  }
 
+  function atualizarFrameFunc(andou: boolean, agora: number) {
+    if (!andou) {
+      if (funcFrame !== 0) funcFrame = 0;
+      return;
+    }
+    if (agora - ultimoPassoFunc >= 200) {
+      funcFrame = (funcFrame + 1) % 4;
+      ultimoPassoFunc = agora;
+    }
+  }
 
-        if (Input.direita && !bloquearDireita) {
-            player.positionX += player.velocidade;
-        }
+  function limitarNaCena(
+    entidade: { positionX: number; positionY: number },
+    hitbox?: HTMLDivElement,
+  ) {
+    if (!cenario) return;
+    const maxX = Math.max(0, cenario.clientWidth - SPRITE_W + MARGEM_LATERAL);
+    const minX = -MARGEM_LATERAL;
 
-        if (Input.esquerda && !bloquearEsquerda) {
-            player.positionX -= player.velocidade;
-        }
+    const maxY = Math.max(0, cenario.clientHeight - SPRITE_H);
+    const offsetTopo = hitbox ? Math.max(0, hitbox.offsetTop) : 0;
+    const minY = Math.max(0, PAREDE_ALTURA - offsetTopo);
 
-        if (Input.cima && !bloquearCima) {
-            player.positionY -= player.velocidade;
-        }
+    if (entidade.positionX < minX) entidade.positionX = minX;
+    if (entidade.positionX > maxX) entidade.positionX = maxX;
+    if (entidade.positionY < minY) entidade.positionY = minY;
+    if (entidade.positionY > maxY) entidade.positionY = maxY;
+  }
 
-        if (Input.baixo && !bloquearBaixo) {
-            player.positionY += player.velocidade;
-        }
-
-        let pesdoPlayer = player.positionY + 50; 
-        playerDiv.style.zIndex = Math.round(pesdoPlayer).toString();
-        //console.log(pesdoPlayer) // ver zindex do player
-        
-        playerDiv.style.left = player.positionX + 'px';
-        playerDiv.style.top = player.positionY + 'px';
-        
-
-        animationFrame = requestAnimationFrame(moverPlayer) // loop da função
+  // movimentacao
+  function moverPlayer(): void {
+    if (!playerDiv || !funcionarioDiv || !cenario) {
+      animationFramePlayer = requestAnimationFrame(moverPlayer);
+      return;
     }
 
-    // Funcionario
-    let direcaoX: number = 0;
-    let direcaoY: number = 0;
-    let proximaDirecao = 0;
+    const agora = performance.now();
+    let colisaoPersonagens = colisaoPersonagem(playerHitbox, funcionarioHitbox);
 
-    function moverFuncionarios(): void {
-
-        if (Date.now() >= proximaDirecao) {
-            //  sortieo positionX ou positionY
-            if (Math.random() < 0.5) {
-                direcaoX = Math.floor(Math.random() * 3) - 1;
-                direcaoY = 0;
-            } else {
-                direcaoY = Math.floor(Math.random() * 3) - 1;
-                direcaoX = 0;
-            }
-
-            // intervalo
-            proximaDirecao = Date.now() + 1000;
-        }
-
-        let bloquearDireita: boolean = false;
-        let bloquearEsquerda: boolean = false;
-        let bloquearCima: boolean = false;
-        let bloquearBaixo: boolean = false;
-
-        for (let i: number = 0; i < colisaoObj.length; i++) {
-            let colidiu: string = colisaoObjetos(colisaoObj[i], funcionarioDiv);
-            let colisaoPersonagens : string = colisaoPersonagem(funcionarioDiv, playerDiv)
-            let colidiuCenario : string[] = colisaoCenario(cenario, funcionarioDiv)
-
-            if (colidiu == "Colidiu direita" || colidiuCenario.includes("Colidiu direita")) bloquearDireita = true;
-            if (colidiu == "Colidiu esquerda" || colidiuCenario.includes("Colidiu esquerda")) bloquearEsquerda = true;
-            if (colidiu == "Colidiu cima" || colidiuCenario.includes("Colidiu cima")) bloquearCima = true;
-            if (colidiu == "Colidiu baixo" || colidiuCenario.includes("Colidiu baixo")) bloquearBaixo = true;
-
-            if (colisaoPersonagens == "Colidiu direita") bloquearDireita = true
-            if (colisaoPersonagens == "Colidiu esquerda") bloquearEsquerda = true
-            if (colisaoPersonagens == "Colidiu cima") bloquearCima = true
-            if (colisaoPersonagens == "Colidiu baixo") bloquearBaixo = true
-
-            if (ativarDialogo == true) 
-                {bloquearDireita = true, bloquearEsquerda = true, bloquearCima = true, bloquearBaixo = true}
-        }
-
-
-        if (direcaoX > 0 && !bloquearDireita) {
-            funcionario.positionX += direcaoX * funcionario.velocidade;
-        }
-
-        if (direcaoX < 0 && !bloquearEsquerda) {
-            funcionario.positionX += direcaoX * funcionario.velocidade;
-        }
-
-        if (direcaoY < 0 && !bloquearCima) {
-            funcionario.positionY += direcaoY * funcionario.velocidade;
-        }
-
-        if (direcaoY > 0 && !bloquearBaixo) {
-            funcionario.positionY += direcaoY * funcionario.velocidade;
-        }
-        
-        let pesdoFuncionario = funcionario.positionY + 50; 
-        funcionarioDiv.style.zIndex = Math.round(pesdoFuncionario).toString();
-
-        funcionarioDiv.style.left = funcionario.positionX + 'px';
-        funcionarioDiv.style.top = funcionario.positionY + 'px';
-
-        animationFrame = requestAnimationFrame(moverFuncionarios)
+    if (colisaoPersonagens !== "" && !dialogoIniciado) {
+      if (Input.buttonE) {
+        dialogoIniciado = true;
+        ativarDialogo = true;
+        void ativarMusica(DialogBattle, true);
+        encararUmAoOutro();
+        iniciarDialogos();
+      }
     }
-    
-    async function iniciarDialogos() {
-         
+
+    let bloquearDireita = false;
+    let bloquearEsquerda = false;
+    let bloquearCima = false;
+    let bloquearBaixo = false;
+
+    if (ativarDialogo || estado.dicas) {
+      bloquearDireita = true;
+      bloquearEsquerda = true;
+      bloquearCima = true;
+      bloquearBaixo = true;
+    }
+
+    buttonEventE =
+      (colisaoPersonagens !== "" && !dialogoIniciado) ||
+      (interacoes.bebedouro && estado.curaLiberada) ||
+      (interacoes.cafeteira && estado.curaLiberada) ||
+      (interacoes.papel_dicas && !estado.dicas);
+
+    const colidiuCenario = colisaoCenario(cenario, playerHitbox);
+
+    for (let i = 0; i < colisaoObj.length; i++) {
+      let colidiu = colisaoObjetos(colisaoObj[i], playerHitbox);
+
+      if (i === 6) {
+        const encostouBebedouro = colidiu !== "";
+
+        if (alvoInteracao === "bebedouro" && !encostouBebedouro) {
+          alvoInteracao = null;
+        } else if (
+          alvoInteracao === null &&
+          encostouBebedouro &&
+          estado.curaLiberada
+        ) {
+          alvoInteracao = "bebedouro";
+        }
+
+        interacoes.bebedouro =
+          alvoInteracao === "bebedouro" && estado.curaLiberada;
+
+        if (bebedouro) {
+          if (interacoes.bebedouro) {
+            bebedouro.style.filter = "brightness(1.2)";
+          } else if (encostouBebedouro && !estado.curaLiberada) {
+            bebedouro.style.filter = "brightness(0.6)";
+          } else {
+            bebedouro.style.filter = "brightness(1)";
+          }
+        }
+      }
+
+      if (i === 13) {
+        const encostouCafeteira = colidiu !== "";
+
+        if (alvoInteracao === "cafeteira" && !encostouCafeteira) {
+          alvoInteracao = null;
+        } else if (
+          alvoInteracao === null &&
+          encostouCafeteira &&
+          estado.curaLiberada &&
+          !interagir
+        ) {
+          alvoInteracao = "cafeteira";
+        }
+
+        interacoes.cafeteira =
+          alvoInteracao === "cafeteira" && estado.curaLiberada && !interagir;
+
+        if (cafeteira) {
+          if (interacoes.cafeteira) {
+            cafeteira.style.filter = "brightness(1.2)";
+          } else if (encostouCafeteira && !estado.curaLiberada) {
+            cafeteira.style.filter = "brightness(0.6)";
+          } else {
+            cafeteira.style.filter = "brightness(1)";
+          }
+        }
+      }
+
+      if (i === 17) {
+        if (
+          (interacoes.papel_dicas =
+            colidiu !== "" && !estado.dicas && !interagir)
+        ) {
+          if (papelDicas) papelDicas.style.filter = "brightness(1.2)";
+        } else if ((interacoes.papel_dicas = colidiu !== "" && !estado.dicas)) {
+          if (papelDicas) papelDicas.style.filter = "brightness(0.6)";
+        } else {
+          if (papelDicas) papelDicas.style.filter = "brightness(1)";
+        }
+      }
+
+      if (colidiu === "Colidiu direita") bloquearDireita = true;
+      if (colidiu === "Colidiu esquerda") bloquearEsquerda = true;
+      if (colidiu === "Colidiu cima") bloquearCima = true;
+      if (colidiu === "Colidiu baixo") bloquearBaixo = true;
+    }
+
+    if (colidiuCenario.includes("Colidiu direita")) bloquearDireita = true;
+    if (colidiuCenario.includes("Colidiu esquerda")) bloquearEsquerda = true;
+    if (colidiuCenario.includes("Colidiu cima")) bloquearCima = true;
+    if (colidiuCenario.includes("Colidiu baixo")) bloquearBaixo = true;
+
+    if (colisaoPersonagens === "Colidiu direita") bloquearDireita = true;
+    if (colisaoPersonagens === "Colidiu esquerda") bloquearEsquerda = true;
+    if (colisaoPersonagens === "Colidiu cima") bloquearCima = true;
+    if (colisaoPersonagens === "Colidiu baixo") bloquearBaixo = true;
+
+    let andou = false;
+
+    if (Input.direita && !bloquearDireita) {
+      player.positionX += player.velocidade;
+      if (playerDir !== 2) playerDir = 2;
+      andou = true;
+    }
+
+    if (Input.esquerda && !bloquearEsquerda) {
+      player.positionX -= player.velocidade;
+      if (playerDir !== 1) playerDir = 1;
+      andou = true;
+    }
+
+    if (Input.cima && !bloquearCima) {
+      player.positionY -= player.velocidade;
+      if (playerDir !== 3) playerDir = 3;
+      andou = true;
+    }
+
+    if (Input.baixo && !bloquearBaixo) {
+      player.positionY += player.velocidade;
+      if (playerDir !== 0) playerDir = 0;
+      andou = true;
+    }
+
+    limitarNaCena(player, playerHitbox);
+    atualizarFramePlayer(andou, agora);
+
+    const zIndexPlayer = (
+      Math.floor((player.positionY + SPRITE_H) / 8) * 8 +
+      100
+    ).toString();
+    if (playerDiv.style.zIndex !== zIndexPlayer) {
+      playerDiv.style.zIndex = zIndexPlayer;
+    }
+
+    playerDiv.style.left = Math.round(player.positionX) + "px";
+    playerDiv.style.top = Math.round(player.positionY) + "px";
+
+    animationFramePlayer = requestAnimationFrame(moverPlayer);
+  }
+
+  function encararUmAoOutro() {
+    const dx = funcionario.positionX - player.positionX;
+    const dy = funcionario.positionY - player.positionY;
+
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (dx > 0) {
+        playerDir = 2;
+        funcDir = 1;
+      } else {
+        playerDir = 1;
+        funcDir = 2;
+      }
+    } else {
+      if (dy > 0) {
+        playerDir = 0;
+        funcDir = 3;
+      } else {
+        playerDir = 3;
+        funcDir = 0;
+      }
+    }
+
+    direcaoX = 0;
+    direcaoY = 0;
+    atualizarFrameFunc(false, performance.now());
+    atualizarFramePlayer(false, performance.now());
+  }
+
+  // Funcionario (Oliver)
+  let direcaoX = 0;
+  let direcaoY = 0;
+  let proximaDirecao = 0;
+  let bloqueioTrocaDirecaoAte = 0;
+
+  type DirecaoMovimento = {
+    dx: number;
+    dy: number;
+    dirSprite: DirecaoSprite;
+  };
+
+  const DIRECOES_POSSIVEIS: DirecaoMovimento[] = [
+    { dx: 0, dy: 1, dirSprite: 0 },
+    { dx: -1, dy: 0, dirSprite: 1 },
+    { dx: 1, dy: 0, dirSprite: 2 },
+    { dx: 0, dy: -1, dirSprite: 3 },
+  ];
+
+  function aplicarDirecao(
+    opcao: DirecaoMovimento | null,
+    agora: number,
+    duracaoMs = 1200,
+  ) {
+    if (!opcao) {
+      direcaoX = 0;
+      direcaoY = 0;
+    } else {
+      direcaoX = opcao.dx;
+      direcaoY = opcao.dy;
+      if (funcDir !== opcao.dirSprite) {
+        funcDir = opcao.dirSprite;
+      }
+    }
+    proximaDirecao = agora + duracaoMs;
+  }
+
+  function escolherNovaDirecao(
+    agora: number,
+    bloqueios: {
+      direita: boolean;
+      esquerda: boolean;
+      cima: boolean;
+      baixo: boolean;
+    },
+    evitarAtual = false,
+  ) {
+    const livres = DIRECOES_POSSIVEIS.filter((op) => {
+      if (op.dx > 0 && bloqueios.direita) return false;
+      if (op.dx < 0 && bloqueios.esquerda) return false;
+      if (op.dy < 0 && bloqueios.cima) return false;
+      if (op.dy > 0 && bloqueios.baixo) return false;
+
+      if (evitarAtual && op.dx === direcaoX && op.dy === direcaoY) {
+        return false;
+      }
+      return true;
+    });
+
+    if (livres.length > 0) {
+      const escolhida = livres[Math.floor(Math.random() * livres.length)];
+      aplicarDirecao(escolhida, agora, 900 + Math.floor(Math.random() * 700));
+      return;
+    }
+
+    aplicarDirecao(null, agora, 400);
+  }
+
+  function moverFuncionarios(): void {
+    if (!playerDiv || !funcionarioDiv || !cenario) {
+      animationFrameFuncionario = requestAnimationFrame(moverFuncionarios);
+      return;
+    }
+
+    const agora = performance.now();
+
+    if (ativarDialogo) {
+      atualizarFrameFunc(false, agora);
+      animationFrameFuncionario = requestAnimationFrame(moverFuncionarios);
+      return;
+    }
+
+    let bloquearDireita = false;
+    let bloquearEsquerda = false;
+    let bloquearCima = false;
+    let bloquearBaixo = false;
+
+    const colisaoPersonagens = colisaoPersonagem(
+      funcionarioHitbox,
+      playerHitbox,
+    );
+    const colidiuCenario = colisaoCenario(cenario, funcionarioHitbox);
+
+    for (let i = 0; i < colisaoObj.length; i++) {
+      let colidiu = colisaoObjetos(colisaoObj[i], funcionarioHitbox);
+
+      if (colidiu === "Colidiu direita") bloquearDireita = true;
+      if (colidiu === "Colidiu esquerda") bloquearEsquerda = true;
+      if (colidiu === "Colidiu cima") bloquearCima = true;
+      if (colidiu === "Colidiu baixo") bloquearBaixo = true;
+    }
+
+    if (colidiuCenario.includes("Colidiu direita")) bloquearDireita = true;
+    if (colidiuCenario.includes("Colidiu esquerda")) bloquearEsquerda = true;
+    if (colidiuCenario.includes("Colidiu cima")) bloquearCima = true;
+    if (colidiuCenario.includes("Colidiu baixo")) bloquearBaixo = true;
+
+    if (colisaoPersonagens === "Colidiu direita") bloquearDireita = true;
+    if (colisaoPersonagens === "Colidiu esquerda") bloquearEsquerda = true;
+    if (colisaoPersonagens === "Colidiu cima") bloquearCima = true;
+    if (colisaoPersonagens === "Colidiu baixo") bloquearBaixo = true;
+
+    const bloqueios = {
+      direita: bloquearDireita,
+      esquerda: bloquearEsquerda,
+      cima: bloquearCima,
+      baixo: bloquearBaixo,
+    };
+
+    if (
+      proximaDirecao === 0 ||
+      (agora >= proximaDirecao && agora >= bloqueioTrocaDirecaoAte)
+    ) {
+      escolherNovaDirecao(agora, bloqueios, false);
+    }
+
+    let andouFunc = false;
+    let bateu = false;
+
+    if (direcaoX > 0) {
+      if (!bloquearDireita) {
+        funcionario.positionX += direcaoX * funcionario.velocidade;
+        if (funcDir !== 2) funcDir = 2;
+        andouFunc = true;
+      } else {
+        funcionario.positionX -= 2;
+        bateu = true;
+      }
+    } else if (direcaoX < 0) {
+      if (!bloquearEsquerda) {
+        funcionario.positionX += direcaoX * funcionario.velocidade;
+        if (funcDir !== 1) funcDir = 1;
+        andouFunc = true;
+      } else {
+        funcionario.positionX += 2;
+        bateu = true;
+      }
+    }
+
+    if (direcaoY < 0) {
+      if (!bloquearCima) {
+        funcionario.positionY += direcaoY * funcionario.velocidade;
+        if (funcDir !== 3) funcDir = 3;
+        andouFunc = true;
+      } else {
+        funcionario.positionY += 2;
+        bateu = true;
+      }
+    } else if (direcaoY > 0) {
+      if (!bloquearBaixo) {
+        funcionario.positionY += direcaoY * funcionario.velocidade;
+        if (funcDir !== 0) funcDir = 0;
+        andouFunc = true;
+      } else {
+        funcionario.positionY -= 2;
+        bateu = true;
+      }
+    }
+
+    if (bateu && agora >= bloqueioTrocaDirecaoAte) {
+      bloqueioTrocaDirecaoAte = agora + 220;
+      escolherNovaDirecao(agora, bloqueios, true);
+    }
+
+    limitarNaCena(funcionario, funcionarioHitbox);
+    atualizarFrameFunc(andouFunc, agora);
+
+    const zIndexFunc = (
+      Math.floor((funcionario.positionY + SPRITE_H) / 8) * 8 +
+      100
+    ).toString();
+    if (funcionarioDiv.style.zIndex !== zIndexFunc) {
+      funcionarioDiv.style.zIndex = zIndexFunc;
+    }
+
+    funcionarioDiv.style.left = Math.round(funcionario.positionX) + "px";
+    funcionarioDiv.style.top = Math.round(funcionario.positionY) + "px";
+
+    animationFrameFuncionario = requestAnimationFrame(moverFuncionarios);
+  }
+
+  // dialogo
+  async function iniciarDialogos() {
     for (let i = 0; i < dialogos.length; i++) {
-        textoVisivel = "";
-        personagem = dialogos[i].personagem;
-        iniciarSomDialogo()
+      textoVisivel = "";
+      personagem = dialogos[i].personagem;
 
-        for (let j = 0; j < dialogos[i].texto.length; j++) {
-            
-            textoVisivel += dialogos[i].texto[j];
-            await intervalo(50);
-        }
+      iniciarSomDialogo();
 
-        await intervalo(400);
-        pausarSomDialogo();
+      for (let j = 0; j < dialogos[i].texto.length; j++) {
+        textoVisivel += dialogos[i].texto[j];
+        await intervalo(50);
+      }
 
-        await intervalo(500);
-        enter = "ENTER";
+      await intervalo(100);
+      pausarSomDialogo();
+
+      await intervalo(500);
+      enter = "ENTER";
 
       continuarDialogo = false;
 
@@ -261,72 +605,154 @@
 
       enter = "";
     }
-    ativarDialogo = false
-}
 
-    onMount(() => {
+    ativarDialogo = false;
+    dialogoIniciado = false;
+    await intervalo(300);
+    await goto("luta_1");
+  }
 
-        if(ativarDialogo) {console.log("opa")}
+  onMount(() => {
+    void ativarMusica(Office1, true, 0.3);
 
-        const pressionarEnter = (e: KeyboardEvent) => {
-        if (e.key === "Enter" && enter == "ENTER") {
-            continuarDialogo = true;
-        }}
+    limitarNaCena(player, playerHitbox);
+    limitarNaCena(funcionario, funcionarioHitbox);
 
-        window.addEventListener("keydown", pressionarEnter)
-        window.addEventListener("keydown", Input.pressionar)
-        window.addEventListener("keyup", Input.soltar)
-        animationFrame = requestAnimationFrame(moverPlayer)
-        animationFrame = requestAnimationFrame(moverFuncionarios) // ciclo da animação no componente
-        
+    if (playerDiv) {
+      playerDiv.style.left = Math.round(player.positionX) + "px";
+      playerDiv.style.top = Math.round(player.positionY) + "px";
+    }
+    if (funcionarioDiv) {
+      funcionarioDiv.style.left = Math.round(funcionario.positionX) + "px";
+      funcionarioDiv.style.top = Math.round(funcionario.positionY) + "px";
+    }
 
-        return () => {
-           window.removeEventListener("keydown", Input.pressionar)
-           window.removeEventListener("keyup", Input.soltar)
-           cancelAnimationFrame(animationFrame)
-        }
-    })
+    async function pressionarEnter(e: KeyboardEvent) {
+      if (e.key === "Enter" && enter === "ENTER") {
+        await intervalo(700);
+        continuarDialogo = true;
+      }
+    }
 
+    window.addEventListener("keydown", pressionarEnter);
+    window.addEventListener("keydown", Input.pressionar);
+    window.addEventListener("keyup", Input.soltar);
+
+    animationFramePlayer = requestAnimationFrame(moverPlayer);
+    animationFrameFuncionario = requestAnimationFrame(moverFuncionarios);
+
+    return () => {
+      pararMusica();
+      window.removeEventListener("keydown", pressionarEnter);
+      window.removeEventListener("keydown", Input.pressionar);
+      window.removeEventListener("keyup", Input.soltar);
+
+      cancelAnimationFrame(animationFramePlayer);
+      cancelAnimationFrame(animationFrameFuncionario);
+    };
+  });
 </script>
 
-
 {#if estado.dicas}
-<div class="dicas"><img id="dica-img" src="{ImgDicas}" alt="Dicas"></div>
+  <div class="dicas"><img id="dica-img" src={ImgDicas} alt="Dicas" /></div>
 {/if}
 
 <LifeBar />
-{#if ativarDialogo}
- <div class="background-dialog"> <div class="dialog-box">
-        <p id="dialog-text"><strong id="personagem-name">{personagem}:</strong> {textoVisivel}</p>
-        <p id="enter-btn"><strong>{enter}</strong></p>
-    </div></div>
-{/if}
-{#if buttonEventE}
-<ButtonE />
-{/if}
-<div class="scene" bind:this={cenario}> 
-    
-    <div class="player" bind:this={playerDiv}></div>
-    <div class="funcionarios" bind:this={funcionarioDiv}></div>
-    <div class="parede"><div class="colisao" bind:this={colisaoObj[0]}></div></div>
-   
-    <div id="mesa1"><div class="colisao" bind:this={colisaoObj[1]}></div></div>
-    <div id="cadeira1"><div class="colisao" bind:this={colisaoObj[2]}></div></div>
-    <div id="mesa2"><div class="colisao" bind:this={colisaoObj[3]}></div></div>
-    <div id="mesa3"><div class="colisao" bind:this={colisaoObj[4]}></div></div>
-    <div id="mesa4"><div class="colisao" bind:this={colisaoObj[5]}></div></div>
-    <div id="bebedouro" bind:this={bebedouro}><div class="colisao" bind:this={colisaoObj[6]}></div></div>
-    <div id="planta1"><div class="colisao" bind:this={colisaoObj[7]}></div></div>
-    <div id="impressora1"><div class="colisao" bind:this={colisaoObj[8]}></div></div>
-    <div id="impressora2"><div class="colisao" bind:this={colisaoObj[9]}></div></div>
-    <div id="cadeira2"><div class="colisao" bind:this={colisaoObj[10]}></div></div>
-    <div id="estante1"><div class="colisao" bind:this={colisaoObj[11]}></div></div>
-    <div id="estante2"><div class="colisao" bind:this={colisaoObj[12]}></div></div>
-    <div id="cafeteira" bind:this={cafeteira} ><div class="colisao" bind:this={colisaoObj[13]}></div></div>
-    <div id="estante3"><div class="colisao" bind:this={colisaoObj[14]}></div></div>
-    <div id="estante4"><div class="colisao" bind:this={colisaoObj[15]}></div></div>
-    <div id="lixeira"><div class="colisao" bind:this={colisaoObj[16]}></div></div>
-    <div id="pilha-papel" bind:this={papelDicas} ><div class="colisao" bind:this={colisaoObj[17]}></div></div>
 
-    
+{#if ativarDialogo}
+  <SkipDialog rota="/luta_1" />
+  <div class="background-dialog">
+    <div class="dialog-box">
+      <p id="dialog-text">
+        <strong id="personagem-name">{personagem}:</strong>
+        {textoVisivel}
+      </p>
+      <p id="enter-btn"><strong>{enter}</strong></p>
+    </div>
+  </div>
+{/if}
+
+{#if buttonEventE && !ativarDialogo}
+  <ButtonE />
+{/if}
+
+<div class="scene" bind:this={cenario}>
+  <div
+    class="player sprite-personagem"
+    bind:this={playerDiv}
+    style:background-image={`url("${NolanSpriteImg}")`}
+    style:background-position={`${-playerFrame * 72}px ${-playerDir * 96}px`}
+  >
+    <div
+      class="hitbox"
+      class:baixo={playerDir === 0}
+      class:esquerda={playerDir === 1}
+      class:direita={playerDir === 2}
+      class:cima={playerDir === 3}
+      bind:this={playerHitbox}
+    ></div>
+  </div>
+
+  <div
+    class="funcionarios sprite-personagem"
+    bind:this={funcionarioDiv}
+    style:background-image={`url("${OliverSpriteImg}")`}
+    style:background-position={`${-funcFrame * 72}px ${-funcDir * 96}px`}
+  >
+    <div
+      class="hitbox"
+      class:baixo={funcDir === 0}
+      class:esquerda={funcDir === 1}
+      class:direita={funcDir === 2}
+      class:cima={funcDir === 3}
+      bind:this={funcionarioHitbox}
+    ></div>
+  </div>
+
+  <div class="parede">
+    <div class="colisao" bind:this={colisaoObj[0]}></div>
+  </div>
+
+  <div id="mesa1"><div class="colisao" bind:this={colisaoObj[1]}></div></div>
+  <div id="cadeira1"><div class="colisao" bind:this={colisaoObj[2]}></div></div>
+  <div id="mesa2"><div class="colisao" bind:this={colisaoObj[3]}></div></div>
+  <div id="mesa3"><div class="colisao" bind:this={colisaoObj[4]}></div></div>
+  <div id="mesa4"><div class="colisao" bind:this={colisaoObj[5]}></div></div>
+  <div id="bebedouro" bind:this={bebedouro}>
+    <div class="colisao" bind:this={colisaoObj[6]}></div>
+  </div>
+  <div id="planta1"><div class="colisao" bind:this={colisaoObj[7]}></div></div>
+  <div id="impressora1">
+    <div class="colisao" bind:this={colisaoObj[8]}></div>
+  </div>
+  <div id="impressora2">
+    <div class="colisao" bind:this={colisaoObj[9]}></div>
+  </div>
+  <div id="cadeira2">
+    <div class="colisao" bind:this={colisaoObj[10]}></div>
+  </div>
+  <div id="estante1">
+    <div class="colisao" bind:this={colisaoObj[11]}></div>
+  </div>
+  <div id="estante2">
+    <div class="colisao" bind:this={colisaoObj[12]}></div>
+  </div>
+  <div id="cafeteira" bind:this={cafeteira}>
+    <div class="colisao" bind:this={colisaoObj[13]}></div>
+  </div>
+  <div id="estante3">
+    <div class="colisao" bind:this={colisaoObj[14]}></div>
+  </div>
+  <div id="estante4">
+    <div class="colisao" bind:this={colisaoObj[15]}></div>
+  </div>
+  <div id="lixeira-verde">
+    <div class="colisao" bind:this={colisaoObj[16]}></div>
+  </div>
+  <div id="pilha-papel" bind:this={papelDicas}>
+    <div class="colisao" bind:this={colisaoObj[17]}></div>
+  </div>
+  <div id="lixeira-verde2">
+    <div class="colisao" bind:this={colisaoObj[18]}></div>
+  </div>
 </div>

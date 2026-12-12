@@ -1,0 +1,54 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+.final1-scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  overflow: hidden;
+  animation: fadeEntrarCena 1s ease-in-out both;
+}
+
+.tela-fim-feliz {
+  position: fixed;
+  inset: 0;
+  background: #050505;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.texto-fim {
+  font-size: 42px;
+  letter-spacing: 8px;
+  color: #ffffff;
+  text-shadow: 0 4px 0 #000000;
+}
+
+.subtexto-fim {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ffd166;
+}
+
+@keyframes fadeEntrarCena {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,7 +1,6 @@
 
 import { buttonE, buttonEsc } from "./inputs.svelte"
 import { player } from "./personagens.svelte"
-
 // Estados
 export const estado = $state({
   curaLiberada: true,

@@ -1,0 +1,297 @@
+/* ===== RESET E BASE ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100dvh;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  overflow: hidden;
+
+  animation: fadeIn 0.8s ease-in-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cutsceneEntrada {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.dicas {
+  position: fixed;
+  z-index: 9999;
+  width: 700px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dicas #dica-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Escritório do Chefe */
+
+.scene {
+  position: relative;
+  width: 800px;
+  max-width: 800px;
+  height: 600px;
+  flex: none;
+  overflow: hidden;
+  cursor: none;
+  image-rendering: pixelated;
+
+  background-image: url("/src/lib/assets/chao-escritorio.png");
+  background-size: 256px 256px;
+  background-repeat: repeat;
+  border-radius: 5px;
+  animation: cutsceneEntrada 1.2s ease-out both;
+}
+
+/* Sprites dos Personagens (grade 4x4 -> 72x96 por quadro, sheet 288x384) */
+
+.sprite-personagem {
+  width: 72px;
+  height: 96px;
+
+  background-repeat: no-repeat;
+  background-size: 288px 384px;
+  background-color: transparent;
+
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.player {
+  position: absolute;
+}
+
+.funcionarios {
+  position: absolute;
+  top: 390px;
+  left: 250px;
+  transform: scale(1.2);
+}
+
+/* Área real de colisão do personagem */
+.hitbox {
+  position: absolute;
+  pointer-events: none;
+  transition: none;
+}
+
+/* Frente */
+.hitbox.baixo {
+  width: 35px;
+  height: 36px;
+  left: 18px;
+  bottom: 2px;
+}
+
+/* Esquerda */
+.hitbox.esquerda {
+  width: 16px;
+  height: 35px;
+  left: 28px;
+  bottom: 2px;
+}
+
+/* Direita */
+.hitbox.direita {
+  width: 16px;
+  height: 35px;
+  left: 28px;
+  bottom: 2px;
+}
+
+/* Costas */
+.hitbox.cima {
+  width: 35px;
+  height: 36px;
+  left: 18px;
+  bottom: 2px;
+}
+
+.colisao {
+  z-index: 1000;
+  position: relative;
+  width: 80%;
+  height: 60%;
+  margin-bottom: 18%;
+  background-color: blue;
+  opacity: 0;
+}
+
+/* Parede */
+.parede {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  background-image: url("/src/lib/assets/parede-background.png");
+  background-size: contain;
+  border-top-right-radius: 5px;
+  border-top-left-radius: 5px;
+  opacity: 0.7;
+  box-shadow: 0 18px 12px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* Base compartilhada dos sprites (768x768) */
+#planta-fundo-esq,
+#armario-alto-esq,
+#estante-livros1,
+#estante-livros2,
+#estante-livros3,
+#armario-alto-dir,
+#cabideiro,
+#planta-fundo-dir,
+#cadeira-chefe,
+#mesa-chefe-l,
+#armario-madeira-esq,
+#armario-madeira-dir,
+#planta-frente-esq,
+#planta-frente-dir {
+  position: absolute;
+  background-image: url("../../lib/assets/spritesheet.png");
+  background-size: 768px 768px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  display: flex;
+  justify-content: center;
+  align-items: last baseline;
+}
+
+/* =========================================================
+   PAREDE DO FUNDO: Biblioteca & Armários Executivos
+   ========================================================= */
+
+/* Planta grande vaso marrom (C6, L12-L13) */
+#planta-fundo-esq {
+  z-index: 118;
+  top: 22px;
+  left: 25px;
+  width: 48px;
+  height: 96px;
+  background-position: -241px -536px;
+}
+
+/* Estante de livros 1 (C11-C12, L12-L13) */
+#estante-livros1 {
+  z-index: 97;
+  top: 8px;
+  left: 280px;
+  width: 244px;
+  height: 96px;
+  background-position: -480px -542px;
+}
+
+/* Arquivo alto cinza (C6, L7-L9) */
+#armario-alto-esq {
+  z-index: 120;
+  top: 8px;
+  left: 149px;
+  width: 48px;
+  height: 112px;
+  background-position: -240px -308px;
+}
+
+/* Armário alto bege fechado (C10, L7-L9) */
+#armario-alto-dir {
+  z-index: 120;
+  top: 8px;
+  left: 605px;
+  width: 48px;
+  height: 112px;
+  background-position: -432px -308px;
+}
+
+/* Cabideiro de chão (C16, L12-L14) */
+#cabideiro {
+  z-index: 128;
+  top: -16px;
+  left: 670px;
+  width: 48px;
+  height: 144px;
+  background-position: -720px -528px;
+}
+
+/* Planta comprida vaso cinza (C10, L12-L13) */
+#planta-fundo-dir {
+  z-index: 118;
+  top: 22px;
+  left: 730px;
+  width: 48px;
+  height: 96px;
+  background-position: -431px -537px;
+}
+
+/* =========================================================
+   CENTRO: Cadeira Marrom e Mesa com Monitor Centralizadas
+   ========================================================= */
+
+/* Cadeira presidente marrom (C14, L3-L4) - centralizada, atrás e por baixo da mesa */
+#cadeira-chefe {
+  z-index: 360;
+  top: 280px;
+  left: 396px;
+  width: 48px;
+  height: 92px;
+  background-position: -624px -115px;
+}
+
+/* Mesa em L cinza com monitor (C9-C10, L1-L2) - centralizada no meio (400px) */
+#mesa-chefe-l {
+  z-index: 340;
+  top: 242px;
+  left: 352px;
+  width: 96px;
+  height: 98px;
+  background-position: -384px -9px;
+}
+
+/* Planta média vaso marrom inferior esquerda (C7, L12-L13) */
+#planta-frente-esq {
+  z-index: 550;
+  top: 455px;
+  left: 30px;
+  width: 48px;
+  height: 88px;
+  background-position: -288px -544px;
+}
+
+/* Planta grande vaso marrom inferior direita (C6, L12-L13) */
+#planta-frente-dir {
+  z-index: 550;
+  top: 455px;
+  left: 722px;
+  width: 48px;
+  height: 88px;
+  background-position: -240px -544px;
+}

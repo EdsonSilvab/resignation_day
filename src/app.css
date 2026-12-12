@@ -2,18 +2,86 @@
 
 html {
     font-family: "Press Start 2P", monospace;
-    
+    cursor: none;
+    pointer-events: none;
 }
 
-
-/* Animação de intro */
+/* intro */
 @keyframes fadeIn {
     from {
-        
         opacity: 0;
     }
 
     to {
         opacity: 1;
+    }
+}
+
+
+.background-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 9996;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.35);
+    pointer-events: auto;
+}
+
+.dialog-box {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    min-height: 130px;
+    padding: 20px 24px 34px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    box-shadow:
+        0 0 0 2px #000000,
+        0 10px 30px rgba(0, 0, 0, 0.85);
+    border-radius: 4px;
+    font-family: "Press Start 2P", monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#dialog-text {
+
+    color: #ffffff;
+    font-family: "Press Start 2P", monospace;
+    font-size: 13px;
+    line-height: 1.85;
+    letter-spacing: 0.4px;
+   
+}
+
+#personagem-name {
+    color: #ffd166;
+    font-family: "Press Start 2P", monospace;
+   
+}
+
+#enter-btn {
+    position: absolute;
+    right: 18px;
+    bottom: 10px;
+    margin: 0;
+    color: #ffffff;
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    line-height: 1;
+    animation: piscarEnter 1.5s steps(1, end) infinite;
+}
+
+@keyframes piscarEnter {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
     }
 }
