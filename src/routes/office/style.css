@@ -30,18 +30,31 @@ body {
 
 .dicas {
   position: fixed;
-  z-index: 9999;
-  width: 700px;
-  height: 500px;
+  inset: 0;
+  z-index: 99999;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  
 }
 
 .dicas #dica-img {
-  width: 100%;
-  height: 100%;
+  max-width: 450px;
   object-fit: contain;
+  display: block;
+}
+
+.dicas-hint {
+  flex: none;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  color: #f5f5f5;
+  background: rgba(13, 13, 13, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
 }
 
 /* escritorio */
@@ -283,7 +296,7 @@ body {
 }
 
 #estante1 {
-  z-index: 421;
+  z-index: 481;
   top: 300px;
   left: 45px;
   width: 89px;
@@ -293,7 +306,7 @@ body {
 }
 
 #estante2 {
-  z-index: 421;
+  z-index: 481;
   top: 300px;
   left: 165px;
   width: 89px;
@@ -303,7 +316,7 @@ body {
 }
 
 #estante3 {
-  z-index: 541;
+  z-index: 601;
   top: 420px;
   left: 45px;
   width: 89px;
@@ -313,7 +326,7 @@ body {
 }
 
 #estante4 {
-  z-index: 541;
+  z-index: 601;
   top: 420px;
   left: 165px;
   width: 89px;

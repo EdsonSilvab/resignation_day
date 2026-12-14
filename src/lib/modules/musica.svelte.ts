@@ -20,6 +20,10 @@ export function isMusicaFinalAtiva(): boolean {
   return musicaFinalAtiva;
 }
 
+export function limparMusicaFinal(): void {
+  musicaFinalAtiva = false;
+}
+
 export function setMusicaLiberada(ativo: boolean): void {
   musicaLiberada = ativo;
 
@@ -121,16 +125,7 @@ export async function ativarMusica(
     musicaAtual = music;
     musicaFinalAtiva = ehFinal;
   } else if (musicaAtual !== music) {
-    if (musicaFinalAtiva && !ehFinal) {
-      musica.loop = true;
-      if (musicaLiberada && musica.paused) {
-        musica.volume = volumeAlvo;
-        await musica.play().catch(() => {});
-        musicaOn = true;
-      }
-      return;
-    }
-
+    // Troca livremente para qualquer nova música (inclusive saindo do final/menu)
     musica.pause();
     musica.src = music;
     musica.currentTime = 0;
@@ -141,6 +136,9 @@ export async function ativarMusica(
     musicaOn = false;
   } else {
     musica.volume = volumeAlvo;
+    if (ehFinal) {
+      musicaFinalAtiva = true;
+    }
   }
 
   musica.loop = loop;
@@ -171,6 +169,7 @@ export function pararMusica(): void {
     musica.currentTime = 0;
     musicaOn = false;
   }
+  musicaFinalAtiva = false;
 }
 
 // Som do dialogo

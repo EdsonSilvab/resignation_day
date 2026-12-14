@@ -1,0 +1,467 @@
+{
+  "office_oliver_pre_luta": {
+    "aoTerminarRota": "/luta_1",
+    "falas": [
+      { "personagem": "OLIVER", "texto": "EI, NOLAN! TEM UM MINUTO?" },
+      {
+        "personagem": "NOLAN",
+        "texto": "DEPENDE. SE FOR MAIS TRABALHO, JÁ TENHO O SUFICIENTE POR HOJE."
+      },
+      { "personagem": "OLIVER", "texto": "HAHAHA! VOCÊ ANDA RABUGENTO ULTIMAMENTE." },
+      {
+        "personagem": "NOLAN",
+        "texto": "ENGRAÇADO. MAS, NA VERDADE, PRECISO TE CONTAR UMA COISA."
+      },
+      { "personagem": "OLIVER", "texto": "LÁ VEM... O QUE FOI?" },
+      { "personagem": "NOLAN", "texto": "ESTOU PENSANDO EM PEDIR DEMISSÃO." },
+      { "personagem": "OLIVER", "texto": "COMO ASSIM? TÁ FALANDO SÉRIO?" },
+      {
+        "personagem": "NOLAN",
+        "texto": "ESTOU. PRECISO PASSAR MAIS TEMPO COM MINHA FAMÍLIA."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "MAS, CARA, AQUI É UM BOM LUGAR! VOCÊ TEM UM BOM EMPREGO."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU SEI, MAS MINHA ESPOSA E MINHA FILHA PRECISAM DE MIM."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "VOCÊ ACHA QUE SAIR DAQUI VAI RESOLVER TUDO?"
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "TALVEZ NÃO. MAS PELO MENOS VOU TER TEMPO PRA TENTAR."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "VOCÊ ANDA PENSANDO DEMAIS NESSAS COISAS, HEIN?"
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "É QUE EU NÃO QUERO PERDER OS MOMENTOS IMPORTANTES DA VIDA DA MINHA FILHA."
+      },
+      { "personagem": "OLIVER", "texto": "..." },
+      {
+        "personagem": "OLIVER",
+        "texto": "SABE, CARA... EU NÃO QUERIA QUE VOCÊ FOSSE EMBORA."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU TAMBÉM NÃO QUERIA DEIXAR TUDO ASSIM. MAS PRECISO FAZER ISSO."
+      },
+      { "personagem": "OLIVER", "texto": "ENTÃO ESCUTA UMA COISA, NOLAN." },
+      { "personagem": "NOLAN", "texto": "O QUÊ?" },
+      {
+        "personagem": "OLIVER",
+        "texto": "VOCÊ SÓ VAI SAIR DAQUI POR CIMA DE MIM!"
+      },
+      { "personagem": "NOLAN", "texto": "HAHAHA! VOCÊ NÃO EXISTE, CARA." }
+    ]
+  }, 
+  
+  "office_frank_pre_luta": {
+    "aoTerminarRota": "/luta_2",
+    "falas": [
+      {
+        "personagem": "FRANK",
+        "texto": "NOLAN! AINDA BEM QUE TE ENCONTREI. PRECISO FALAR COM VOCÊ."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "SE FOR SOBRE AQUELA PILHA DE RELATÓRIOS, JÁ ESTOU CUIDANDO DELA."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "HAHAHA! SEMPRE TÃO PRESTATIVO. É EXATAMENTE SOBRE ISSO QUE QUERO FALAR."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "IMAGINO QUE NÃO SEJA PARA ME DAR UM AUMENTO."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "NA VERDADE, ESTAVA PENSANDO EM TE PASSAR ALGUMAS RESPONSABILIDADES NOVAS."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "RESPONSABILIDADES NOVAS?"
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "SIM! ALGUNS PROJETOS IMPORTANTES VÃO FICAR SOB SUA SUPERVISÃO."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "FRANK, EU ESTAVA PENSANDO EM PEDIR DEMISSÃO."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "COMO ASSIM? DEMISSÃO? DE ONDE VEIO ESSA IDEIA?"
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "PRECISO PASSAR MAIS TEMPO COM MINHA FAMÍLIA."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "NOLAN, VOCÊ TEM UM BOM EMPREGO AQUI. NÃO É QUALQUER EMPRESA QUE OFERECE ISSO."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU SEI. MAS NÃO É SÓ SOBRE O EMPREGO."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "VOCÊ TEM EXPERIÊNCIA, ESTABILIDADE... SERIA UM ERRO JOGAR TUDO ISSO FORA."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "NÃO ACHO QUE ESTOU JOGANDO NADA FORA."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "SEJA REALISTA. ACHA MESMO QUE VAI ENCONTRAR ALGO MELHOR LÁ FORA?"
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "NÃO SEI. MAS PRECISO TENTAR."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "O MERCADO NÃO ESTÁ FÁCIL, NOLAN. VOCÊ PODE PASSAR MESES PROCURANDO."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "TALVEZ. MAS PELO MENOS VOU TER TEMPO PARA PROCURAR."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "OLHA, EU ESTOU TENTANDO TE AJUDAR. A EMPRESA PRECISA DE GENTE COMO VOCÊ."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "ENGRAÇADO. PORQUE ULTIMAMENTE PARECE QUE A EMPRESA PRECISA DE TODO O MEU TEMPO."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "É ASSIM QUE AS COISAS FUNCIONAM PARA QUEM QUER CRESCER, NOLAN."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "E QUEM QUER VIVER PRECISA TER TEMPO PARA ISSO."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "..."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "PENSE BEM ANTES DE TOMAR UMA DECISÃO DESSAS."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU JÁ ESTOU PENSANDO NISSO HÁ MUITO TEMPO."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "ENTÃO ESPERO QUE SAIBA O QUE ESTÁ FAZENDO."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU TAMBÉM."
+      }
+    ]
+  }, 
+  
+  "office_charles_pre_luta": {
+    "aoTerminarRota": "/luta_3",
+    "falas": [
+      { "personagem": "NOLAN", "texto": "COM LICENÇA, SENHOR CHARLES." },
+      { "personagem": "CHARLES", "texto": "NOLAN?! O QUE FOI?" },
+      {
+        "personagem": "NOLAN",
+        "texto": "PRECISO CONVERSAR SOBRE UMA QUESTÃO IMPORTANTE."
+      },
+      { "personagem": "CHARLES", "texto": "PODE FALAR. SEJA BREVE." },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU DECIDI QUE VOU DEIXAR A EMPRESA."
+      },
+      { "personagem": "CHARLES", "texto": "..." },
+      { "personagem": "CHARLES", "texto": "COMO É?" },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU VIM FORMALIZAR MEU PEDIDO DE DEMISSÃO."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "DEMISSÃO? E POSSO SABER DE ONDE SURGIU ESSA IDEIA?"
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU PRECISO DE MAIS TEMPO PARA MINHA FAMÍLIA."
+      },
+      { "personagem": "CHARLES", "texto": "SUA FAMÍLIA?" },
+      {
+        "personagem": "CHARLES",
+        "texto": "NOLAN, VOCÊ TEM UM EMPREGO ESTÁVEL, UM BOM SALÁRIO E UMA POSIÇÃO QUE MUITOS GOSTARIAM DE TER."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU SEI. MAS NÃO É MAIS ISSO QUE IMPORTA PARA MIM."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "VOCÊ ESTÁ JOGANDO FORA SEIS ANOS DE TRABALHO POR CAUSA DE TEMPO COM SUA FAMÍLIA?"
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "NÃO ESTOU JOGANDO NADA FORA. ESTOU TENTANDO RECUPERAR O QUE PERDI."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "ESCUTE, GAROTO. ESTA EMPRESA NÃO FUNCIONA COM BASE NOS SEUS PROBLEMAS PESSOAIS."
+      },
+      { "personagem": "NOLAN", "texto": "EU NUNCA PEDI QUE FUNCIONASSE." },
+      {
+        "personagem": "CHARLES",
+        "texto": "ENTÃO DEVERIA TER PENSADO MELHOR ANTES DE ACEITAR ESSE EMPREGO."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU ACEITEI UM EMPREGO. NÃO UMA VIDA INTEIRA DENTRO DESTA EMPRESA."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "VOCÊ TEM IDEIA DE QUANTO A EMPRESA INVESTIU EM VOCÊ?"
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "E VOCÊ TEM IDEIA DE QUANTO TEMPO EU DEIXEI DE INVESTIR NA MINHA FAMÍLIA?"
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "CHEGA. NÃO VOU PERDER TEMPO COM ESSE TIPO DE CONVERSA."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "ÓTIMO. ENTÃO PODEMOS RESOLVER MINHA DEMISSÃO."
+      },
+      { "personagem": "CHARLES", "texto": "VOCÊ NÃO VAI A LUGAR NENHUM." },
+      { "personagem": "NOLAN", "texto": "COMO É?" },
+      {
+        "personagem": "CHARLES",
+        "texto": "VOCÊ OUVIU. A EMPRESA PRECISA DE VOCÊ, E EU NÃO PRETENDO AUTORIZAR SUA SAÍDA."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU NÃO PRECISO DA SUA AUTORIZAÇÃO PARA DECIDIR O QUE FAZER DA MINHA VIDA."
+      },
+      { "personagem": "CHARLES", "texto": "..." },
+      {
+        "personagem": "CHARLES",
+        "texto": "VOCÊ VAI SE ARREPENDER DESSA DECISÃO."
+      }
+    ]
+  }, 
+  
+  "luta_1_pos_vitoria": {
+    "aoTerminarRota": "/office2",
+    "falas": [
+      {
+        "personagem": "OLIVER",
+        "texto": "CARAMBA... VOCÊ REALMENTE NÃO BRINCOU EM SERVIÇO."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "CONFESSO QUE VOU SENTIR FALTA DE TER VOCÊ POR AQUI, CARA."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "GOSTARIA QUE VOCÊ FICASSE, MAS SEI QUE ESSA É UMA DECISÃO SUA."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "VALEU, OLIVER. TAMBÉM VOU SENTIR FALTA DE VOCÊ."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "ENTÃO... BOA SORTE NO PRÓXIMO ESCRITÓRIO!"
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "E TOMA CUIDADO COM O FRANK. OUVI DIZER QUE ELE NÃO É NADA FÁCIL."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "SE CUIDA, CARA. FOI BOM TRABALHAR COM VOCÊ."
+      }
+    ]
+  }, 
+  
+  "luta_2_pos_vitoria": {
+    "aoTerminarRota": "/office3",
+    "falas": [
+      {
+        "personagem": "FRANK",
+        "texto": "CARAMBA... VOCÊ REALMENTE NÃO VEIO PARA BRINCAR."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU AVISEI QUE NÃO IA RECUAR."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "RECONHEÇO QUANDO ALGUÉM TEM GARRA. É POR ISSO QUE DÓI VER UM TALENTO DESSES PEDINDO AS CONTAS."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "VOCÊ ACHA QUE LÁ FORA VAI TER GENTE DISPOSTA A TE OUVIR? O MERCADO É UM MOEDOR."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "PELO MENOS LÁ FORA EU NÃO PRECISO VENDER MEUS FINS DE SEMANA."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "HAHAHA! AINDA TEM ESSE IDEALISMO. VAI DURAR POUCO QUANDO VOCÊ ABRIR A PORTA DO CHARLES."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "ANTES DE IR, TOMA UMA ÁGUA E DÁ UMA RESPIRADA. VOU RECUPERAR SEU FÔLEGO."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "PRONTO, VIDA CHEIA DE NOVO. SE VAI ENCARAR O CHEFE, VAI INTEIRO."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "VALEU, FRANK. MESMO DO SEU JEITO, OBRIGADO."
+      },
+      {
+        "personagem": "FRANK",
+        "texto": "NÃO ME AGRADEÇA. SÓ NÃO VAI PERDER ESSE FOCO AGORA... SE FOR PRA SAIR, SAIA DE CABEÇA ERGUIDA."
+      }
+    ]
+  }, 
+  
+  "luta_3_pos_vitoria": {
+    "falas": [
+      { "personagem": "CHARLES", "texto": "..." },
+      { "personagem": "CHARLES", "texto": "VOCÊ É TEIMOSO MESMO, NOLAN." },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU JÁ DISSE: NÃO VOU FICAR PRESO NESSA EMPRESA PARA SEMPRE."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "ACHEI QUE ESTAVA LUTANDO SÓ PARA SAIR PELA PORTA."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "MAS VOCÊ AGUENTOU A PRESSÃO ATÉ O FIM."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "EU SÓ QUERO A MINHA LIBERDADE DE VOLTA."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "LIBERDADE... VOCÊ SABE QUANTO ESSE CARGO PAGA SE VOCÊ FICAR?"
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "EU ESTOU INDO EMBORA. VOU LARGAR ESSA CADEIRA DE VEZ."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "SE VOCÊ QUISER, PODE TOMAR O MEU LUGAR AGORA MESMO. VIRE O CHEFE."
+      },
+      { "personagem": "NOLAN", "texto": "VIRAR O CHEFE NO SEU LUGAR...?" },
+      {
+        "personagem": "CHARLES",
+        "texto": "ISSO MESMO. O SALÁRIO VAI DISPARAR, O PODER É TODO SEU."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "EM TROCA, VOCÊ VAI VIVER AQUI DENTRO E VAI SE AFASTAR DA FAMÍLIA."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "DINHEIRO... PODER... OU VOLTAR PARA CASA."
+      },
+      {
+        "personagem": "CHARLES",
+        "texto": "A DECISÃO É SUA, NOLAN. O QUE VAI SER?"
+      }
+    ]
+  }, 
+  
+  "final_1": {
+    "aoTerminarRota": "/",
+    "falas": [
+      { "personagem": "NOLAN", "texto": "..." },
+      {
+        "personagem": "NOLAN",
+        "texto": "NO FIM DAS CONTAS, EU FIZ A MINHA ESCOLHA E VOLTEI PARA A FAMÍLIA."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "JÁ FAZEM DOIS MESES DESDE QUE SAÍ, E EU NÃO PODIA ESTAR MAIS FELIZ."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "ESTOU RECUPERANDO CADA MINUTO DE TEMPO PERDIDO COM A MINHA ESPOSA."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "A MINHA FILHA VOLTOU A TER O PAI POR PERTO TODOS OS DIAS."
+      },
+      {
+        "personagem": "NOLAN",
+        "texto": "FINALMENTE EU SINTO QUE A MINHA VIDA É MINHA DE NOVO."
+      }
+    ]
+  },
+  "final_2": {
+    "aoTerminarRota": "/",
+    "falas": [
+      { "personagem": "OLIVER", "texto": "..." },
+      {
+        "personagem": "OLIVER",
+        "texto": "NO FIM, NOLAN ASSUMIU O LUGAR DE CHARLES."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "ANTES, EU ACHAVA QUE FICAR AQUI ERA O MELHOR CAMINHO PRA ELE."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "ELE GANHOU DINHEIRO E PODER, MAS, VALEU A PENA?"
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "QUASE NINGUÉM VIA MAIS O NOLAN DE PERTO. A ROTINA ENGOLIU TUDO."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "A ESPOSA FICOU PREOCUPADA, A DISTÂNCIA CRESCIA EM CASA."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "A FILHA CONTINUAVA PERGUNTANDO PELO PAI."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "ELE FICOU COM O CARGO, MAS PERDEU A FAMÍLIA NO CAMINHO."
+      },
+      {
+        "personagem": "OLIVER",
+        "texto": "EU SINTO FALTA DO CARA QUE ELE ERA ANTES."
+      }
+    ]
+  }
+}
