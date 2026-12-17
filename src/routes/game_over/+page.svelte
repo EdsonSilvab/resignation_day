@@ -96,8 +96,6 @@
     </div>
 
     <footer class="gameOverDica">
-      <span>[W/S ou SETAS] MOVER</span>
-      <span>[ENTER / ESPAÇO] CONFIRMAR</span>
     </footer>
   </div>
 </section>

@@ -122,7 +122,7 @@
     box-shadow 0.22s ease;
 }
 
-/* Item focado/selecionado */
+/* itemselecionado */
 .gameOverBtn.selecionado {
   color: #ffffff;
   box-shadow:
@@ -135,7 +135,7 @@
   animation: piscarSetaGameOver 1.0s steps(1, end) infinite;
 }
 
-/* Transição passageira preto/branco ao confirmar */
+/*transição */
 .gameOverBtn[data-confirmado] {
   background: #ffffff;
   color: #050505;

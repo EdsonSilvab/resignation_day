@@ -2,7 +2,7 @@
   import "../../app.css";
   import "./style.css";
   import { goto } from "$app/navigation";
-  import { onMount } from "svelte";
+  import { onDestroy, onMount } from "svelte";
 
   import NolanSpriteImg from "../../lib/assets/personagens/nolanSprite.png";
   import OliverSpriteImg from "../../lib/assets/personagens/oliverSprite.png";
@@ -120,6 +120,12 @@
       cancelAnimationFrame(rafPlayer);
       cancelAnimationFrame(rafFunc);
     };
+  });
+
+  onDestroy(() => {
+    dialogo.cancelar();
+    pararMusica();
+    colisaoObj.length = 0;
   });
 </script>
 

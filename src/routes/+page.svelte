@@ -11,9 +11,9 @@
   import SoundBtn from "../lib/assets/icons/sound-btn.png";
   import "./style.css";
 
-  // 0 = Jogar, 1 = Sobre, 2 = Botão de Som
+  // 0 Jogar, 1  sobre, 2 som
   let selecionado: number = $state(0);
-  // Começa desativado por padrão
+  // Começa desativado
   let somAtivo: boolean = $state(false);
 
   async function alternarSomMenu(): Promise<void> {
@@ -83,7 +83,6 @@
       class:selecionado={selecionado === 0}
       onclick={(e) => e.preventDefault()}
     >
-      <span class="seta">▶</span>
       <span>Jogar</span>
     </a>
 
@@ -94,7 +93,6 @@
       class:selecionado={selecionado === 1}
       onclick={(e) => e.preventDefault()}
     >
-      <span class="seta">▶</span>
       <span>Sobre</span>
     </a>
   </div>
@@ -105,10 +103,9 @@
     class="sound-button"
     class:selecionado={selecionado === 2}
     class:mutado={!somAtivo}
-    aria-label={somAtivo ? "Desativar Música" : "Ativar Música"}
     onclick={() => void alternarSomMenu()}
   >
     <img src={SoundBtn} id="sound-btn" alt="Botão de Som" />
-    <span class="sound-cursor">▲</span>
+   
   </button>
 </div>

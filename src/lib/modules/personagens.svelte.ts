@@ -28,12 +28,12 @@ export class Player extends Personagens {
     },
     {
       name: "CANETADA",
-      dano: 0.92,
+      dano: 0.22,
       desc: "Nolan pega uma caneta da mesa e desfere uma canetada certeira. Documentação assinada na força!",
     },
     {
       name: "SOCO",
-      dano: 0.28,
+      dano: 0.30,
       desc: "Nolan parte para cima com um soco, deixando claro que não vai ficar mais um minuto!",
     },
     {
@@ -111,22 +111,22 @@ charles.positionY = 220;
 charles.ataques = [
   {
     name: "SEIS ANOS JOGADOS FORA",
-    dano: 0.28,
+    dano: 0.27,
     desc: "Charles joga na cara os seis anos de trabalho e estabilidade para abalar a convicção de Nolan!",
   },
   {
     name: "INVESTIMENTO DA EMPRESA",
-    dano: 0.3,
+    dano: 0.28,
     desc: "Charles cobra tudo o que a empresa investiu em Nolan, ignorando completamente o tempo com a família!",
   },
   {
     name: "SAÍDA NÃO AUTORIZADA",
-    dano: 0.34,
+    dano: 0.29,
     desc: "Com postura de dono absoluto, Charles nega o pedido de demissão e impõe sua autoridade na marra!",
   },
   {
     name: "VOCÊ VAI SE ARREPENDER",
-    dano: 0.32,
+    dano: 0.26,
     desc: "Charles solta uma ameaça fria e cortante sobre o futuro fora da empresa. Golpe pesado de chefão!",
   },
 ];

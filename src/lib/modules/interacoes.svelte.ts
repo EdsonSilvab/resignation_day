@@ -20,19 +20,19 @@ export function verificarInteracoes() {
   if (player.vida < 100 && estado.curaLiberada) {
 
     if (interacoes.bebedouro && buttonE) {
-      player.aumentarVida(7)
+      player.aumentarVida(24)
       estado.curaLiberada = false
     }
 
     if (interacoes.cafeteira && buttonE) {
-      player.aumentarVida(13)
+      player.aumentarVida(34)
       estado.curaLiberada = false
     }
 
     if (!estado.curaLiberada) {
       setTimeout(() => {
         estado.curaLiberada = true
-      }, 5000)
+      }, 2000)
     }
   }
 

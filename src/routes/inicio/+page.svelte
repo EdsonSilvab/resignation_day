@@ -2,6 +2,7 @@
   import "./style.css";
   import Retrato1 from "../../lib/assets/retrato-inicio1.png";
   import Retrato2 from "../../lib/assets/retrato-inicio2.png";
+  import { goto } from "$app/navigation";
 
   import {
     iniciarSomDialogo,
@@ -20,26 +21,33 @@
     { personagem: "NOLAN", texto: "SÓ MAIS UM POUCO... PROMETO." },
     { personagem: "CELULAR", texto: "BRRR... BRRR... BRRR..." },
     { personagem: "NOLAN", texto: "EITA... A SOPHIE." },
+
     { personagem: "NOLAN", texto: "OI, MEU AMOR." },
-    { personagem: "SOPHIE", texto: "NOSSA, ATÉ QUE ENFIM." },
-    { personagem: "NOLAN", texto: "EU SEI, DESCULPA. TAVA TERMINANDO UMAS COISAS AQUI." },
-    { personagem: "SOPHIE", texto: "VOCÊ SEMPRE TÁ TERMINANDO UMAS COISAS AÍ." },
-    { personagem: "NOLAN", texto: "EU SEI..." },
-    { personagem: "SOPHIE", texto: "NÃO, VOCÊ NÃO SABE. A SUA FILHA PERGUNTOU POR VOCÊ HOJE." },
-    { personagem: "NOLAN", texto: "É MESMO? O QUE ELA FALOU?" },
-    { personagem: "SOPHIE", texto: "PERGUNTOU SE VOCÊ IA CHEGAR ANTES DELA DORMIR." },
+    { personagem: "SOPHIE", texto: "ATÉ QUE ENFIM VOCÊ ATENDEU." },
+    {
+      personagem: "SOPHIE",
+      texto: "TROUXE A PEQUENA PRA RESOLVER UMAS COISAS.",
+    },
+    {
+      personagem: "SOPHIE",
+      texto: "ELA PERGUNTOU SE IA VER VOCÊ ANTES DO TRABALHO.",
+    },
+    { personagem: "NOLAN", texto: "E O QUE VOCÊ DISSE?" },
+    { personagem: "SOPHIE", texto: "QUE VOCÊ JÁ ESTAVA SE ARRUMANDO." },
     { personagem: "NOLAN", texto: "POXA..." },
-    { personagem: "SOPHIE", texto: "ELA FICOU ESPERANDO SEGURANDO AQUELE DESENHO QUE FEZ PRA VOCÊ." },
-    { personagem: "NOLAN", texto: "EU QUERIA MUITO TER CHEGADO." },
-    { personagem: "SOPHIE", texto: "EU SEI QUE QUERIA. MAS QUERER NÃO É A MESMA COISA QUE ESTAR AQUI." },
-    { personagem: "NOLAN", texto: "EU TÔ TENTANDO RESOLVER ISSO. SÓ PRECISO TERMINAR ESSE PROJETO E..." },
-    { personagem: "SOPHIE", texto: "VOCÊ FALOU ISSO SEMANA PASSADA." },
-    { personagem: "NOLAN", texto: "EU SEI, AMOR. MAS, SE EU PARAR, TUDO FICA PRA AMANHÃ." },
-    { personagem: "SOPHIE", texto: "E EU FAÇO O QUÊ COM A SAUDADE ATÉ AMANHÃ?" },
+    { personagem: "SOPHIE", texto: "ELA QUERIA TE DAR O DESENHO QUE FEZ." },
+    { personagem: "NOLAN", texto: "EU QUERIA TER VISTO ELA." },
+    { personagem: "SOPHIE", texto: "EU SEI. MAS ISSO TEM ACONTECIDO MUITO." },
+    { personagem: "NOLAN", texto: "ESSE PROJETO TÁ ME CONSUMINDO." },
+    { personagem: "SOPHIE", texto: "VOCÊ DISSE ISSO SEMANA PASSADA." },
+    { personagem: "NOLAN", texto: "EU SEI... MAS TÁ QUASE ACABANDO." },
+    { personagem: "SOPHIE", texto: "ESPERO QUE DESSA VEZ SEJA VERDADE." },
     { personagem: "NOLAN", texto: "...EU TAMBÉM TÔ COM SAUDADE." },
-    { personagem: "SOPHIE", texto: "EU NÃO QUERO FICAR BRIGANDO COM VOCÊ. SÓ QUERIA MEU MARIDO EM CASA." },
-    { personagem: "NOLAN", texto: "EU VOU VOLTAR ASSIM QUE PUDER. TÁ?" },
-    { personagem: "SOPHIE", texto: "VOCÊ PROMETE?" },
+    { personagem: "SOPHIE", texto: "EU SÓ QUERO MEU MARIDO MAIS PRESENTE." },
+    { personagem: "NOLAN", texto: "EU TAMBÉM QUERO..." },
+    { personagem: "NOLAN", texto: "AMOR, PRECISO IR. VOU ME ATRASAR." },
+    { personagem: "NOLAN", texto: "EU VOU MUDAR ISSO. EU PROMETO." },
+    { personagem: "SOPHIE", texto: "PROMETE MESMO?" },
     { personagem: "NOLAN", texto: "PROMETO." },
   ];
 
@@ -133,12 +141,15 @@
       }
 
       limparAudiosCena();
+      if (cenaAtiva) {
+        goto("/office");
+      }
     })();
 
-    // Executado automaticamente quando o componente é destruído (ex.: ao pular para /office)
+    // destruído ao ir /ofice
     return () => {
       cenaAtiva = false;
-      continuarDialogo = true; // destrava o while imediatamente
+      continuarDialogo = true;
       window.removeEventListener("keydown", pressionarEnter);
       limparAudiosCena();
     };
@@ -152,7 +163,10 @@
   style={`background-image: url('${backgroundCena}')`}
 >
   <div class="dialog-box">
-    <p id="dialog-text"><strong id="personagem-name">{personagem}:</strong> {textoVisivel}</p>
+    <p id="dialog-text">
+      <strong id="personagem-name">{personagem}:</strong>
+      {textoVisivel}
+    </p>
     <p id="enter-btn"><strong>{enter}</strong></p>
   </div>
 </div>

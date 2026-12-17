@@ -1,4 +1,35 @@
-{
+{ "inicio": {
+  "aoTerminarRota": "/office",
+  "falas": [
+    { "personagem": "NOLAN", "texto": "SÓ MAIS UM POUCO... PROMETO." },
+    { "personagem": "CELULAR", "texto": "BRRR... BRRR... BRRR..." },
+    { "personagem": "NOLAN", "texto": "EITA... A SOPHIE." },
+
+    { "personagem": "NOLAN", "texto": "OI, MEU AMOR." },
+    { "personagem": "SOPHIE", "texto": "ATÉ QUE ENFIM VOCÊ ATENDEU." },
+    { "personagem": "NOLAN", "texto": "VOCÊS JÁ SAÍRAM?" },
+    { "personagem": "SOPHIE", "texto": "SIM. TROUXE A PEQUENA PRA RESOLVER UMAS COISAS." },
+    { "personagem": "NOLAN", "texto": "ACHEI QUE VOCÊS AINDA ESTAVAM EM CASA." },
+    { "personagem": "SOPHIE", "texto": "NÃO. VOCÊ DEMOROU TANTO QUE A GENTE SAIU." },
+    { "personagem": "NOLAN", "texto": "DESCULPA... PERDI A HORA DE NOVO." },
+    { "personagem": "SOPHIE", "texto": "ELA PERGUNTOU SE IA VER VOCÊ ANTES DO TRABALHO." },
+    { "personagem": "NOLAN", "texto": "E O QUE VOCÊ DISSE?" },
+    { "personagem": "SOPHIE", "texto": "QUE VOCÊ AINDA ESTAVA SE ARRUMANDO." },
+    { "personagem": "NOLAN", "texto": "POXA..." },
+    { "personagem": "SOPHIE", "texto": "ELA QUERIA TE DAR O DESENHO QUE FEZ." },
+    { "personagem": "NOLAN", "texto": "EU QUERIA TER VISTO ELA." },
+    { "personagem": "SOPHIE", "texto": "EU SEI. MAS ISSO TEM ACONTECIDO MUITO." },
+    { "personagem": "NOLAN", "texto": "ESSE PROJETO TÁ ME CONSUMINDO." },
+    { "personagem": "SOPHIE", "texto": "VOCÊ DISSE ISSO SEMANA PASSADA." },
+    { "personagem": "NOLAN", "texto": "EU SEI... MAS TÁ QUASE ACABANDO." },
+    { "personagem": "SOPHIE", "texto": "ESPERO QUE DESSA VEZ SEJA VERDADE." },
+    { "personagem": "NOLAN", "texto": "...EU TAMBÉM TÔ COM SAUDADE." },
+    { "personagem": "SOPHIE", "texto": "EU SÓ QUERO MEU MARIDO MAIS PRESENTE." },
+    { "personagem": "NOLAN", "texto": "EU VOU MUDAR ISSO. EU PROMETO." },
+    { "personagem": "SOPHIE", "texto": "PROMETE MESMO?" },
+    { "personagem": "NOLAN", "texto": "PROMETO." }
+  ]
+},
   "office_oliver_pre_luta": {
     "aoTerminarRota": "/luta_1",
     "falas": [
