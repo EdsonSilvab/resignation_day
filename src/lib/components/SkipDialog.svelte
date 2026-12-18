@@ -52,20 +52,13 @@
         }
       }
     };
-
-    const onKeyUp = (e: KeyboardEvent) => {
-      if (e.code === "Space" || e.key === " ") {
-        // Deixa o timer controlar a volta suave ou antecipa se quiser
-      }
-    };
+   
 
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("keyup", onKeyUp);
 
     return () => {
       clearTimeout(timeoutVolta);
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("keyup", onKeyUp);
     };
   });
 </script>
