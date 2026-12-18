@@ -1,56 +1,62 @@
-# sv
+# Dia de Demissão
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Um jogo desenvolvido em **SvelteKit + TypeScript** como projeto acadêmico do **IFPE**.
 
-## Creating a project
+## 📖 Sobre
 
-If you're seeing this, you've probably already done this step. Congrats!
+**Dia de Demissão** acompanha a história de **Nolan**, um homem dedicado ao trabalho cuja rotina se tornou cada vez mais sufocante.
 
-```sh
-# create a new project
-npx sv create my-app
+Preso em um ciclo interminável de horas extras e dias exaustivos no escritório, ele mal consegue passar tempo com as pessoas que mais ama: sua esposa e sua filha.
+
+A cada dia, o trabalho exige mais dele, enquanto sua vida pessoal fica cada vez mais distante. Cansado de viver assim, Nolan começa a considerar uma decisão que pode mudar tudo: **pedir demissão** e finalmente recuperar o tempo perdido com sua família.
+
+Mas tomar essa decisão não é tão simples quanto parece. Entre a pressão do trabalho, as responsabilidades e os acontecimentos que podem surgir pelo caminho, Nolan precisará enfrentar as consequências de suas escolhas.
+
+---
+
+## 👨‍💻 Tecnologias
+
+- SvelteKit
+- TypeScript
+- HTML
+- CSS
+
+---
+
+## 🚀 Como executar o projeto
+
+Clone o repositório:
+
+```bash
+git clone <URL_DO_REPOSITORIO>
 ```
 
-To recreate this project with the same configuration:
+Entre na pasta do projeto:
 
-```sh
-# recreate this project
-npx sv@1.1.1 create --template minimal --types ts --install npm resignation_day
+```bash
+cd resignation_day
 ```
 
-## Adding features
+Instale as dependências:
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
+```bash
+npm install
 ```
 
-For example, to add Tailwind CSS:
+ou
 
-```sh
-npx sv add tailwindcss
+```bash
+npm i
 ```
 
-## Developing
+Inicie o servidor de desenvolvimento:
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+```bash
 npm run dev
+```
 
-# or start the server and open the app in a new browser tab
+Para abrir automaticamente no navegador:
+
+```bash
 npm run dev -- --open
 ```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
